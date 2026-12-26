@@ -37,3 +37,8 @@ Reference: Gräßer et al. (2018), Drug Reviews (Druglib.com), UCI Machine Learn
 The [original notebook](MedPrime_drug_recommendation_system.ipynb) and [supporting notebooks](MadFiles) explored symptom classification, sentiment and review weighting. They reference external Google Drive files. The catalogue here has no patient reviews, ratings or helpfulness votes.
 
 Run `python review_demo.py` and then `python review_demo.py --first-votes 9` for a separate example using fictional ratings. The ordinary mean stays at 7 while the weighted mean for Sample A changes from 6 to 8.
+
+
+## Browser checks
+
+On each push, GitHub Actions starts Streamlit and exercises the demo in Chrome at 1440 and 390 pixels. Open the run under Actions and download **browser-previews** for the screenshots (retained for seven days). They use the bundled demo, never your local files.
