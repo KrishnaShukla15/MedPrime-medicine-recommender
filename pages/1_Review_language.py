@@ -14,8 +14,7 @@ def label(score):
     return "Neutral"
 
 
-st.set_page_config(page_title="Review language | MedPrime")
-st.title("What does a review sound like?")
+st.title("Review sentiment")
 st.write("Compare the tone of a comment with the rating its author gave. "
          "Neither tells us whether a medicine is safe or effective.")
 
@@ -58,11 +57,20 @@ reviews["score"] = reviews.commentsReview.map(lambda s: analyzer.polarity_scores
 reviews["tone"] = reviews.score.map(label)
 summary = reviews.groupby("tone").rating.agg(["size", "mean"])
 summary.columns = ["Comments", "Mean rating out of 10"]
-st.dataframe(summary.round(2), use_container_width=True)
+table, chart = st.columns(2)
+table.dataframe(summary.round(2), use_container_width=True)
+chart.bar_chart(summary["Comments"], horizontal=True, color="#199B92", height=170)
 st.caption("VADER scores of 0.05 or higher count as positive, −0.05 or lower as negative. "
            "Scores between those limits count as neutral.")
 
 if not research:
+    st.subheader("Try changing the wording")
+    st.caption("Use fictional English text only. Keep personal information out of the demo.")
+    text = st.text_input("Example comment", "The instructions were clear and helpful.", max_chars=350)
+    if text.strip():
+        score = analyzer.polarity_scores(text)["compound"]
+        st.metric("VADER tone", f"{label(score)} ({score:+.4f})")
+        st.caption("Edit the sentence to see how the score changes. The chart uses the original eight examples.")
     st.subheader("Check each example")
     st.dataframe(reviews.rename(columns={"commentsReview": "Comment"}), hide_index=True)
     st.write("Look at the 9/10 review about waiting. A complaint about service can sound "

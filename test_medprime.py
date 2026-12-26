@@ -18,3 +18,7 @@ class MedPrimeTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertEqual(app.dataframe[0].value["Comments"].sum(), 8)
         self.assertTrue(app.dataframe[1].value["score"].between(-1, 1).all())
+        app.text_input[0].set_value("I hated the terrible service.").run()
+        self.assertIn("Negative", app.metric[0].value)
+        app.text_input[0].set_value("I loved the excellent service!").run()
+        self.assertIn("Positive", app.metric[0].value)
