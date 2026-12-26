@@ -1,5 +1,7 @@
 # MedPrime
 
+[Open the Streamlit demo](https://medprime-imkrish.streamlit.app/)
+
 How much information is there in 9,720 catalogue rows? After ignoring capitalisation and extra spaces, I counted **290 distinct descriptions**. Eighteen of those descriptions appear under more than one source category.
 
 The [Streamlit app](app.py) lets you check these patterns in [medicine.csv](MadFiles/medicine.csv). Some name fields contain several products together, so a row is not necessarily one product. Shared wording is not evidence that two medicines are interchangeable. This is a data exploration project, not a treatment guide.
