@@ -2,9 +2,9 @@
 
 [Open the Streamlit demo](https://medprime-imkrish.streamlit.app/)
 
-How much information is there in 9,720 catalogue rows? After ignoring capitalisation and extra spaces, I counted **290 distinct descriptions**. Eighteen of those descriptions appear under more than one source category.
+The catalogue has 9,720 rows, but I found just **290 distinct descriptions** after ignoring capitalisation and extra spaces. Of those, 18 appear in more than one category.
 
-The [Streamlit app](app.py) lets you check these patterns in [medicine.csv](MadFiles/medicine.csv). Some name fields contain several products together, so a row is not necessarily one product. Shared wording is not evidence that two medicines are interchangeable. This is a data exploration project, not a treatment guide.
+The [Streamlit app](app.py) lets you check these patterns in [medicine.csv](MadFiles/medicine.csv). Some name fields contain several products together, so a row is not necessarily one product. Shared wording is not evidence that two medicines are interchangeable. MedPrime explores the data and makes no treatment recommendations.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ The table hides stray Â characters in descriptions and marks possible boundarie
 
 ## Review sentiment
 
-Choose **Review sentiment** in the Streamlit sidebar. VADER scores the wording of eight fictional comments. Compare those scores with the ratings. A negative comment about waiting can sit beside a high rating. The examples demonstrate the method, not its accuracy.
+Choose **Review sentiment** in the Streamlit sidebar. VADER scores the wording of eight fictional comments. Compare those scores with the ratings. One reviewer gave a 9/10 rating but complained about the wait. VADER picks up the complaint. Eight examples are too few to measure accuracy.
 
 For local academic research only, see [Druglib on UCI](https://archive.ics.uci.edu/dataset/461/drug+review+dataset+druglib+com). Read the usage notes first. Keep the extracted TSV outside this checkout. To run locally in PowerShell, replace the example path with your own.
 
@@ -40,7 +40,4 @@ The [original notebook](MedPrime_drug_recommendation_system.ipynb) and [supporti
 
 Run `python review_demo.py` and then `python review_demo.py --first-votes 9` for a separate example using fictional ratings. The ordinary mean stays at 7 while the weighted mean for Sample A changes from 6 to 8.
 
-
-## Browser checks
-
-On each push, GitHub Actions starts Streamlit and exercises the demo in Chrome at 1440 and 390 pixels. Open the run under Actions and download **browser-previews** for the screenshots (retained for seven days). They use the bundled demo, never your local files.
+The [Actions runs](https://github.com/KrishnaShukla15/MedPrime-medicine-recommender/actions) include desktop and mobile screenshots of the bundled examples in `browser-previews`.
