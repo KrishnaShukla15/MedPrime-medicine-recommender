@@ -17,7 +17,7 @@ python -m streamlit run app.py
 
 Try selecting **Acne** with an empty search. There are 204 rows. Select one to see other entries that share the same description, including entries outside the current filter. The app keeps punctuation and spelling intact when it groups text.
 
-The table hides stray Â characters in descriptions and marks possible boundaries between joined names. Grouping uses the original text. Select a row to see the raw fields.
+The table hides stray Â characters in descriptions and marks possible boundaries between joined names. Grouping uses the original text. Select a row and expand **Original CSV entry** to compare the displayed text with the source.
 
 ## Review sentiment
 
