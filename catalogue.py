@@ -35,6 +35,7 @@ if category != "All":
     view = view[view.Reason == category]
 if query:
     names = view.Drug_Name.str.contains(query, case=False, regex=False)
+    names |= view["Display name"].str.contains(query, case=False, regex=False)
     descriptions = view.Description.str.contains(query, case=False, regex=False)
     view = view[names | descriptions]
 if shared:
