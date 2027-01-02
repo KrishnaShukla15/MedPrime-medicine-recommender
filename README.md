@@ -1,27 +1,33 @@
 # MedPrime
 
-[Open the Streamlit demo](https://medprime-imkrish.streamlit.app/)
+[Open the catalogue](https://medprime-imkrish.streamlit.app/)
 
-The catalogue has 9,720 rows, but I found just **290 distinct descriptions** after ignoring capitalisation and extra spaces. Of those, 18 appear in more than one category.
+MedPrime started with a question about the [source CSV](MadFiles/medicine.csv). How often do different entries use exactly the same description?
 
-The [Streamlit app](app.py) lets you check these patterns in [medicine.csv](MadFiles/medicine.csv). Some name fields contain several products together, so a row is not necessarily one product. Shared wording is not evidence that two medicines are interchangeable. MedPrime explores the data and makes no treatment recommendations.
+I counted 9,720 rows and 290 distinct descriptions after ignoring case and extra spaces. Of those descriptions, 18 appear in more than one category. Some rows list several products together, so the row count alone cannot tell us how many products there are.
+
+## Try it
+
+1. Open **Medicine catalogue**, choose **Acne** and leave the search box empty. You should see 204 rows.
+2. Pick a row to see which other entries share its description. The app checks the entire catalogue, including other categories.
+3. Expand **Original CSV entry** to see what changed for display. The table hides stray `Â` characters and marks possible breaks between joined names. The matching code keeps the original spelling and punctuation.
+
+This is an educational data project. Shared descriptions do not establish that medicines are interchangeable. The app makes no treatment recommendations.
 
 ## Run locally
 
-From the repository root with Python 3.11, run
+With Python 3.11, run these commands from the project folder.
 
 ```sh
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Try selecting **Acne** with an empty search. There are 204 rows. Select one to see other entries that share the same description, including entries outside the current filter. The app keeps punctuation and spelling intact when it groups text.
+## Why a high rating can sound negative
 
-The table hides stray Â characters in descriptions and marks possible boundaries between joined names. Grouping uses the original text. Select a row and expand **Original CSV entry** to compare the displayed text with the source.
+In **Review sentiment**, one fictional reviewer gives a 9/10 rating but complains about the wait. VADER picks up the complaint. The page compares ratings with the wording of eight sample comments. This small set illustrates disagreements between the two measures.
 
-## Review sentiment
-
-Choose **Review sentiment** in the Streamlit sidebar. VADER scores the wording of eight fictional comments. Compare those scores with the ratings. One reviewer gave a 9/10 rating but complained about the wait. VADER picks up the complaint. Eight examples are too few to measure accuracy.
+### Optional research data
 
 For local academic research only, see [Druglib on UCI](https://archive.ics.uci.edu/dataset/461/drug+review+dataset+druglib+com). Read the usage notes first. Keep the extracted TSV outside this checkout. To run locally in PowerShell, replace the example path with your own.
 
